@@ -110,7 +110,8 @@ export default function CourseMap({ mode, track, controls, rider, focus, onStree
           layout: { 'line-cap': 'butt', 'line-join': 'round' },
           paint: {
             'line-color': ['match', ['get', 'ground'], 'slope', GROUND_INK.slope, GROUND_INK.surface],
-            'line-width': ['interpolate', ['linear'], ['zoom'], 15, 10, 19, 34],
+            // Always wider than a numbered circle, so the ground colour shows either side of it.
+            'line-width': ['interpolate', ['linear'], ['zoom'], 15, 46, 17, 48, 19, 40],
             'line-opacity': 0.8,
           },
         },
@@ -204,7 +205,8 @@ export default function CourseMap({ mode, track, controls, rider, focus, onStree
     if (!ready) return
     const upTo = mode === 'overview' ? Math.max(2, Math.ceil(track.length * drawn)) : track.length
     ;(map.current!.getSource('course') as GeoJSONSource).setData(line(track.slice(0, upTo)))
-    ;(map.current!.getSource('ground') as GeoJSONSource).setData(groundBands(track, controls, upTo))
+    // Seen from far off, the coloured stretch is longer so it outlasts the circle sitting on it.
+    ;(map.current!.getSource('ground') as GeoJSONSource).setData(groundBands(track, controls, upTo, mode === 'overview' ? 26 : 13))
   }, [ready, track, controls, drawn, mode])
 
   // Overview: the start triangle and, once the line arrives, the finish double circle.
