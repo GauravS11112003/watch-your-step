@@ -2,9 +2,11 @@
 // tiles (OpenFreeMap, OpenMapTiles schema; no key, no account).
 //
 // Colour rules, bottom to top: white paper, yellow open land, green
-// vegetation, blue water, pale brown paving with a brown edge, dashed black
-// footpaths, pale grey buildings raised in 3D, then street names. Purple never
-// appears here: it is reserved for the rider's course, drawn on top.
+// vegetation, blue water, pale grey paving with a grey edge, dashed footpaths,
+// pale grey buildings raised in 3D, then street names. Purple never appears
+// here: it is reserved for the rider's course. Strong green and brown are
+// kept back too: on this map they mean what the phone felt, and are drawn
+// under the course by CourseMap.
 
 import type { StyleSpecification } from 'maplibre-gl'
 
@@ -61,7 +63,7 @@ export const mapStyle: StyleSpecification = {
       minzoom: 13,
       filter: ['in', ['get', 'class'], ['literal', MINOR]],
       layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': '#8c5a2b', 'line-width': width(2.2, 21) },
+      paint: { 'line-color': '#9a95a0', 'line-width': width(2.2, 21) },
     },
     {
       id: 'road-edge-major',
@@ -70,7 +72,7 @@ export const mapStyle: StyleSpecification = {
       'source-layer': 'transportation',
       filter: ['in', ['get', 'class'], ['literal', MAJOR]],
       layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': '#8c5a2b', 'line-width': width(4, 34) },
+      paint: { 'line-color': '#9a95a0', 'line-width': width(4, 34) },
     },
     {
       id: 'road-minor',
@@ -80,7 +82,7 @@ export const mapStyle: StyleSpecification = {
       minzoom: 13,
       filter: ['in', ['get', 'class'], ['literal', MINOR]],
       layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': '#f3e4d0', 'line-width': width(1.2, 18.5) },
+      paint: { 'line-color': '#f4f2f5', 'line-width': width(1.2, 18.5) },
     },
     {
       id: 'road-major',
@@ -89,7 +91,7 @@ export const mapStyle: StyleSpecification = {
       'source-layer': 'transportation',
       filter: ['in', ['get', 'class'], ['literal', MAJOR]],
       layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': '#ecd6ba', 'line-width': width(2.8, 31) },
+      paint: { 'line-color': '#eae7ec', 'line-width': width(2.8, 31) },
     },
     {
       id: 'rail',
@@ -118,7 +120,8 @@ export const mapStyle: StyleSpecification = {
         'fill-extrusion-color': '#c9c5ce',
         'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 6],
         'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
-        'fill-extrusion-opacity': 0.82,
+        // Far out, buildings fade so they do not bury the course; close in, they stand up.
+        'fill-extrusion-opacity': ['interpolate', ['linear'], ['zoom'], 15, 0.3, 17, 0.82],
         'fill-extrusion-vertical-gradient': true,
       },
     },
@@ -128,8 +131,11 @@ export const mapStyle: StyleSpecification = {
       source: SOURCE,
       'source-layer': 'transportation_name',
       minzoom: 14,
+      // Streets only: a bike lane or trail that shares the street's name would print it twice.
+      filter: ['!=', ['get', 'class'], 'path'],
       layout: {
         'symbol-placement': 'line',
+        'symbol-spacing': 600,
         'text-field': ['coalesce', ['get', 'name:latin'], ['get', 'name']],
         'text-font': ['Noto Sans Bold'],
         'text-size': ['interpolate', ['linear'], ['zoom'], 14, 11, 19, 15],
@@ -142,3 +148,5 @@ export const mapStyle: StyleSpecification = {
 }
 
 export const COURSE_PURPLE = '#7b2cbf'
+/** What the phone felt, painted on the ground under the course. */
+export const GROUND_INK = { surface: '#8fa24f', slope: '#8c5a2b' } as const

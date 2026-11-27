@@ -42,11 +42,39 @@ button.map-control::after {
   filter: drop-shadow(0 2px 4px rgb(27 26 31 / 0.35));
 }
 
-/* Attribution stays legible but quiet, in our own type. */
+/* The compass: the map turns with you, this always points north. */
+.north {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--course-rule);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.north svg {
+  transition: rotate 600ms linear;
+  font-family: var(--display);
+}
+
+.map-end {
+  filter: drop-shadow(0 2px 4px rgb(27 26 31 / 0.3));
+}
+
+/* The map credit, in our own type and one ink. */
 .course-map .maplibregl-ctrl-attrib {
   font-family: var(--text);
   font-size: 11px;
+  color: var(--ink-soft);
 }
 .course-map .maplibregl-ctrl-attrib a {
   color: var(--ink-soft);
+}
+.course-map .maplibregl-ctrl-attrib-button {
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%2357525e' stroke-width='2'/%3E%3Cpath d='M12 11v6' stroke='%2357525e' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='7.6' r='1.4' fill='%2357525e'/%3E%3C/svg%3E");
 }

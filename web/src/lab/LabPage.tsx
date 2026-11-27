@@ -316,7 +316,11 @@ export default function LabPage() {
               <button className="btn" disabled={!firebaseConfigured || busy !== null} onClick={() => runAll('cloud')}>
                 {busy === 'cloud' ? 'Running cloud…' : 'Run cloud'}
               </button>
-              <button className="btn" onClick={exportResults}>
+              <button
+                className="btn"
+                disabled={!items.some((it) => it.device.status === 'done' || it.cloud.status === 'done')}
+                onClick={exportResults}
+              >
                 Export results
               </button>
               <button

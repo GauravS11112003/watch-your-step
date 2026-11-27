@@ -78,3 +78,27 @@ const SHAPES: Record<Barrier, React.ReactNode> = {
     </>
   ),
 }
+
+/** Symbols for what the sensors felt, before any model has named it. */
+export function FeltSymbol({ kind, size = 24 }: { kind: 'jolt' | 'slope' | 'cross_slope'; size?: number }) {
+  return (
+    <svg className="symbol" width={size} height={size} viewBox="0 0 28 28" aria-hidden="true">
+      {kind === 'jolt' && (
+        <>
+          <rect x="1.5" y="1.5" width="25" height="25" rx="3" fill="var(--thicket-2)" />
+          <path d="M3 16 H9 L12 9 L16 20 L19 14 H25" fill="none" stroke="var(--ink)" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />
+          {frame}
+        </>
+      )}
+      {kind === 'slope' && SHAPES.steep_slope}
+      {kind === 'cross_slope' && (
+        <>
+          <rect x="1.5" y="1.5" width="25" height="25" rx="3" fill="var(--contour-wash)" />
+          <path d="M5 19 L23 10" stroke="var(--contour)" strokeWidth="3" strokeLinecap="round" />
+          <path d="M5 23 H23" stroke="var(--contour)" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="2 3" />
+          <rect x="1.5" y="1.5" width="25" height="25" rx="3" fill="none" stroke="var(--contour)" strokeWidth="1.5" />
+        </>
+      )}
+    </svg>
+  )
+}

@@ -3,6 +3,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import CourseMap, { type CourseControl, type LngLat } from '../map/CourseMap'
+import { FeltSymbol } from '../ui/legend'
 import { Mark, TopBar } from '../ui/TopBar'
 import { openRearCamera } from './camera'
 import { CROSS_SLOPE_LIMIT_PCT, PROFILES, RAMP_SLOPE_LIMIT_PCT, WALK_SLOPE_LIMIT_PCT, type ProfileId } from './profiles'
@@ -42,7 +43,7 @@ function toControls(events: RideEvent[], track: LngLat[]): CourseControl[] {
           nearest = i
         }
       })
-      return { n: e.n, lng: e.lng!, lat: e.lat!, along: track.length > 1 ? nearest / (track.length - 1) : 0, label: describe(e) }
+      return { n: e.n, lng: e.lng!, lat: e.lat!, along: track.length > 1 ? nearest / (track.length - 1) : 0, label: describe(e), ground: e.kind === 'jolt' ? ('surface' as const) : ('slope' as const) }
     })
 }
 
@@ -410,6 +411,7 @@ function SpotRow({
     <li id={`spot-${event.n}`} className={`spot ${active ? 'active' : ''}`}>
       <button className="spot-main" onClick={() => onPick(event.n)} disabled={!placed} aria-pressed={active}>
         <span className="control">{event.n}</span>
+        <FeltSymbol kind={event.kind} />
         <span className="spot-title">{KIND_NAME[event.kind]}</span>
         {event.peakG !== null && <span className="spot-figure figure">{event.peakG.toFixed(2)} g</span>}
         {event.kind === 'slope' && <span className="spot-figure figure">{pct(event.slopePct)}</span>}
@@ -434,10 +436,10 @@ function SpotRow({
             </dd>
           </div>
         )}
-        <div>
+        <div className="place">
           <dt>Place</dt>
           <dd>
-            {placed ? `${event.lat!.toFixed(5)}, ${event.lng!.toFixed(5)}` : 'No location'}
+            <span>{placed ? `${event.lat!.toFixed(5)}, ${event.lng!.toFixed(5)}` : 'No location'}</span>
             {placed && <small>within {Math.round(event.accuracyM!)} m</small>}
           </dd>
         </div>
@@ -445,7 +447,8 @@ function SpotRow({
       {url ? (
         <img src={url} alt={`The path ${((event.photoLeadMs ?? 1000) / 1000).toFixed(1)} seconds before spot ${event.n}`} />
       ) : (
-        <p className="no-photo">{simulated ? 'Simulated: no photo' : 'No photo'}</p>
+        // A simulated ride never has photos; the page says so once, at the top.
+        !simulated && <p className="no-photo">No photo</p>
       )}
     </li>
   )

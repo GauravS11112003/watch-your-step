@@ -57,7 +57,7 @@
   text-align: center;
 }
 .actions .textlink {
-  min-height: 44px;
+  min-height: 56px;
 }
 
 /* Profile choice: a short table with one row picked. */
@@ -222,9 +222,9 @@
 .tag {
   flex: none;
   padding: 2px 8px;
-  border: 1.5px solid var(--contour);
+  border: 1.5px solid var(--ink-soft);
   border-radius: 4px;
-  color: var(--contour);
+  color: var(--ink-soft);
   font-family: var(--display);
   font-weight: 700;
   font-size: 0.875rem;
@@ -418,6 +418,13 @@
   margin-left: 8px;
   font-weight: 400;
   color: var(--ink-soft);
+}
+.spot-facts .place span {
+  white-space: nowrap;
+}
+.spot-facts .place small {
+  display: block;
+  margin-left: 0;
 }
 .spot-facts .over dd,
 .spot-facts .over small {

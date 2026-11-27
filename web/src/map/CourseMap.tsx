@@ -9,7 +9,7 @@ import gsap from 'gsap'
 import { LngLatBounds, Map as MlMap, Marker, setWorkerUrl, type GeoJSONSource } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import 'maplibre-gl/dist/maplibre-gl.css'
-import { COURSE_PURPLE, mapStyle } from './style'
+import { COURSE_PURPLE, GROUND_INK, mapStyle } from './style'
 import './course-map.css'
 
 // The map draws tiles on a background worker; tell it where our bundled copy lives.
@@ -24,6 +24,8 @@ export interface CourseControl {
   /** How far along the track this control sits, 0 to 1. Used when the course draws in. */
   along: number
   label: string
+  /** The ink family of what was felt: the surface (a bump) or the slope. */
+  ground: 'surface' | 'slope'
 }
 
 interface Props {
@@ -38,6 +40,31 @@ interface Props {
 }
 
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/** Metres between two [lng, lat] points; fine at street scale. */
+const metres = (a: LngLat, b: LngLat) =>
+  111_320 * Math.hypot(b[1] - a[1], (b[0] - a[0]) * Math.cos((a[1] * Math.PI) / 180))
+
+/** The stretch of track about `reach` metres either side of each control, tagged with its ink. */
+function groundBands(track: LngLat[], controls: CourseControl[], upTo: number, reach = 13) {
+  const features = []
+  for (const control of controls) {
+    const at = Math.round(control.along * (track.length - 1))
+    if (at >= upTo) continue
+    let from = at
+    let to = at
+    for (let d = 0; from > 0 && d < reach; from--) d += metres(track[from], track[from - 1])
+    for (let d = 0; to < upTo - 1 && d < reach; to++) d += metres(track[to], track[to + 1])
+    if (to > from) {
+      features.push({
+        type: 'Feature' as const,
+        properties: { ground: control.ground },
+        geometry: { type: 'LineString' as const, coordinates: track.slice(from, to + 1) },
+      })
+    }
+  }
+  return { type: 'FeatureCollection' as const, features }
+}
 
 const line = (coordinates: LngLat[]) => ({
   type: 'Feature' as const,
@@ -72,7 +99,23 @@ export default function CourseMap({ mode, track, controls, rider, focus, onStree
     instance.on('load', () => {
       // Our data goes under the street names so labels stay readable.
       const firstSymbol = instance.getStyle().layers.find((layer: { type: string }) => layer.type === 'symbol')?.id
+      instance.addSource('ground', { type: 'geojson', data: groundBands([], [], 0) })
       instance.addSource('course', { type: 'geojson', data: line([]) })
+      // Ground colour says what was felt there: green for the surface, brown for slope.
+      instance.addLayer(
+        {
+          id: 'ground-felt',
+          type: 'line',
+          source: 'ground',
+          layout: { 'line-cap': 'butt', 'line-join': 'round' },
+          paint: {
+            'line-color': ['match', ['get', 'ground'], 'slope', GROUND_INK.slope, GROUND_INK.surface],
+            'line-width': ['interpolate', ['linear'], ['zoom'], 15, 10, 19, 34],
+            'line-opacity': 0.8,
+          },
+        },
+        firstSymbol,
+      )
       instance.addLayer(
         {
           id: 'course-halo',
@@ -98,11 +141,16 @@ export default function CourseMap({ mode, track, controls, rider, focus, onStree
         const credit = holder.current?.querySelector('.maplibregl-ctrl-attrib')
         credit?.classList.remove('maplibregl-compact-show')
         credit?.removeAttribute('open')
+        // Ride mode stays calm: buildings lie nearly flat and faint so the line is never hidden.
+        instance.setPaintProperty('buildings', 'fill-extrusion-height', 3)
+        instance.setPaintProperty('buildings', 'fill-extrusion-opacity', 0.35)
       }
       setReady(true)
     })
     const markerStore = markers.current
+    const endStore = ends
     return () => {
+      endStore.current = {}
       markerStore.clear()
       riderMarker.current = null
       map.current = null
@@ -129,9 +177,11 @@ export default function CourseMap({ mode, track, controls, rider, focus, onStree
     const frame = () => {
       const { clientWidth, clientHeight } = holder.current!
       const tall = clientHeight >= clientWidth
-      const metresPerPixel = lengthM / (Math.max(clientWidth, clientHeight) * 0.62)
+      const metresPerPixel = lengthM / (Math.max(clientWidth, clientHeight) * 0.82)
       const zoom = Math.log2((78_271.517 * Math.cos((centre.lat * Math.PI) / 180)) / metresPerPixel)
-      map.current?.jumpTo({ center: centre, zoom: Math.min(zoom, 18.5), pitch: 48, bearing: tall ? along : along - 90 })
+      // A small map is tilted less, so the far end of the course is not squeezed.
+      const pitch = clientWidth < 640 ? 30 : 48
+      map.current?.jumpTo({ center: centre, zoom: Math.min(zoom, 18.5), pitch, bearing: tall ? along : along - 90 })
     }
     frame()
     // Rotating the phone or resizing the window re-frames the course.
@@ -154,7 +204,27 @@ export default function CourseMap({ mode, track, controls, rider, focus, onStree
     if (!ready) return
     const upTo = mode === 'overview' ? Math.max(2, Math.ceil(track.length * drawn)) : track.length
     ;(map.current!.getSource('course') as GeoJSONSource).setData(line(track.slice(0, upTo)))
-  }, [ready, track, drawn, mode])
+    ;(map.current!.getSource('ground') as GeoJSONSource).setData(groundBands(track, controls, upTo))
+  }, [ready, track, controls, drawn, mode])
+
+  // Overview: the start triangle and, once the line arrives, the finish double circle.
+  const ends = useRef<{ start?: Marker; finish?: Marker }>({})
+  useEffect(() => {
+    if (!ready || mode !== 'overview' || track.length < 2) return
+    const put = (which: 'start' | 'finish', at: LngLat, svg: string, label: string) => {
+      if (ends.current[which]) return
+      const el = document.createElement('div')
+      el.className = `map-end map-${which}`
+      el.setAttribute('role', 'img')
+      el.setAttribute('aria-label', label)
+      el.innerHTML = svg
+      ends.current[which] = new Marker({ element: el }).setLngLat(at).addTo(map.current!)
+    }
+    put('start', track[0], '<svg viewBox="0 0 36 36" width="36" height="36"><path d="M18 5 L32 30 H4 Z" fill="#fff" stroke="#7b2cbf" stroke-width="3.5" stroke-linejoin="round"/></svg>', 'Start of the ride')
+    if (drawn >= 1) {
+      put('finish', track[track.length - 1], '<svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="15" fill="#fff" stroke="#7b2cbf" stroke-width="3"/><circle cx="18" cy="18" r="8.5" fill="none" stroke="#7b2cbf" stroke-width="3"/></svg>', 'End of the ride')
+    }
+  }, [ready, mode, track, drawn])
 
   // One numbered circle per noted spot. A circle appears once the line has reached it.
   useEffect(() => {
@@ -193,8 +263,9 @@ export default function CourseMap({ mode, track, controls, rider, focus, onStree
       center: [rider.lng, rider.lat],
       bearing: rider.bearing,
       pitch: 52,
-      zoom: 18.3,
-      offset: [0, height * 0.24],
+      // Far enough out, and with the rider near the middle, that the last few circles stay in view.
+      zoom: 17.6,
+      offset: [0, height * 0.06],
       duration: reduceMotion() ? 0 : 1000,
       easing: (t) => t,
     })
@@ -208,7 +279,9 @@ export default function CourseMap({ mode, track, controls, rider, focus, onStree
       const here = riderMarker.current?.getLngLat()
       if (!here) return
       const p = instance.project(here)
-      let best: { name: string; d: number } | null = null
+      // The map is turned to the rider's heading, so the street being travelled runs
+      // up the screen. Prefer a street running that way over one that merely crosses.
+      let best: { name: string; score: number } | null = null
       for (const feature of instance.querySourceFeatures('basemap', { sourceLayer: 'transportation_name' })) {
         const name = feature.properties?.['name:latin'] ?? feature.properties?.name
         // Prefer the street itself over a bike lane or trail that shares its name.
@@ -216,15 +289,21 @@ export default function CourseMap({ mode, track, controls, rider, focus, onStree
         const g = feature.geometry
         const lines = g.type === 'LineString' ? [g.coordinates] : g.type === 'MultiLineString' ? g.coordinates : []
         for (const points of lines) {
-          for (const point of points) {
-            const q = instance.project(point as LngLat)
-            const d = Math.hypot(q.x - p.x, q.y - p.y)
-            if (!best || d < best.d) best = { name, d }
+          for (let i = 1; i < points.length; i++) {
+            const a = instance.project(points[i - 1] as LngLat)
+            const b = instance.project(points[i] as LngLat)
+            const lengthSq = (b.x - a.x) ** 2 + (b.y - a.y) ** 2
+            if (lengthSq === 0) continue
+            const t = Math.max(0, Math.min(1, ((p.x - a.x) * (b.x - a.x) + (p.y - a.y) * (b.y - a.y)) / lengthSq))
+            const distance = Math.hypot(a.x + (b.x - a.x) * t - p.x, a.y + (b.y - a.y) * t - p.y)
+            if (distance > 90) continue
+            const crossing = Math.abs(b.x - a.x) / Math.sqrt(lengthSq) // 0 = runs up the screen, 1 = runs across
+            const score = distance + crossing * 200
+            if (!best || score < best.score) best = { name, score }
           }
         }
       }
-      // Only name a street the rider is actually beside.
-      onStreet(best && best.d < 90 ? best.name : null)
+      onStreet(best ? best.name : null)
     }
     const timer = setInterval(read, 2500)
     return () => clearInterval(timer)
@@ -247,6 +326,15 @@ export default function CourseMap({ mode, track, controls, rider, focus, onStree
 
   return (
     <div className={`course-map ${mode}`}>
+      {mode === 'follow' && rider && (
+        <div className="north" role="img" aria-label="North">
+          {/* A compass needle: the dark half points north. */}
+          <svg viewBox="0 0 36 36" width="34" height="34" style={{ rotate: `${-rider.bearing}deg` }} aria-hidden="true">
+            <path d="M18 3 L24.5 18 H11.5 Z" fill="#1b1a1f" />
+            <path d="M18 33 L24.5 18 H11.5 Z" fill="#fff" stroke="#1b1a1f" strokeWidth="1.5" strokeLinejoin="round" />
+          </svg>
+        </div>
+      )}
       <div
         ref={holder}
         className="course-map-canvas"
