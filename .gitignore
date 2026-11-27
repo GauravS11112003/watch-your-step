@@ -1,0 +1,17 @@
+# Secrets and local settings: never commit
+.env
+.env.*
+!.env.example
+*.local
+serviceAccount*.json
+google-services.json
+GoogleService-Info.plist
+
+# Test photos stay out of the repo unless checked for faces and number plates
+photos/
+
+node_modules
+dist
+.DS_Store
+.firebase
+*.log
