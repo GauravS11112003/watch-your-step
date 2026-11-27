@@ -13,7 +13,8 @@ This project is being built in the open. What exists today:
 | Part | State |
 | --- | --- |
 | Vision test page (on-device vs cloud accuracy on sidewalk photos) | Built. Results not yet measured. |
-| Ride mode, review desk, shared map, repair requests | Not built yet |
+| Ride mode (bumps, slope, GPS, camera buffer, saved on the phone) | Built. Math is unit-tested. Not yet run on a real phone. |
+| Review desk, shared map, repair requests | Not built yet |
 | Android and iPhone apps | Not built yet |
 
 Nothing here is claimed to work on a device until it has been run on that device. This section will list what was and was not tested on real hardware.
@@ -24,7 +25,9 @@ Nothing here is claimed to work on a device until it has been run on that device
 cd web
 npm install
 cp .env.example .env.local   # fill in your Firebase web app settings
-npm run dev
+npm run dev          # computer: http://localhost:5173
+npm run dev:phone    # phone on the same Wi-Fi, over HTTPS (self-signed)
+npm test             # slope and bump math
 ```
 
 On-device inference needs desktop Chrome 139 or newer. In `chrome://flags`, enable **Prompt API for Gemini Nano with Multimodal Input** and **Gemma 4 for Built-in AI**, then restart Chrome.

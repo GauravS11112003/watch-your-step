@@ -1,0 +1,190 @@
+/* Ride mode is read outdoors, at arm's length, on a shaking phone:
+   big type, strong contrast, large tap targets. */
+
+.ride {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.ride .panel {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 32px 20px calc(28px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.ride h1 {
+  font-size: clamp(1.9rem, 8vw, 2.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+.ride h2 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+.ride p {
+  margin: 0;
+}
+.ride .fine {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.ride .warn {
+  background: var(--accent-wash);
+  border-left: 4px solid var(--accent);
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+button.big {
+  font-size: 1.15rem;
+  font-weight: 650;
+  padding: 18px 20px;
+  border-radius: 14px;
+  width: 100%;
+  margin-top: auto;
+}
+button.stop {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.profiles {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  gap: 8px;
+}
+.profiles legend {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 0;
+  margin-bottom: 8px;
+}
+.profiles label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  align-items: center;
+  padding: 14px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.profiles label.chosen {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+}
+.profiles input {
+  grid-row: span 2;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent-ink);
+}
+.profiles span {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* Camera preview */
+.preview {
+  width: 100%;
+  object-fit: cover;
+  background: #000;
+  display: block;
+}
+.preview.hidden {
+  display: none;
+}
+.preview.level {
+  height: 38dvh;
+}
+.preview.riding {
+  height: 26dvh;
+}
+
+.gauges {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.gauge {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 12px;
+  display: grid;
+  gap: 2px;
+}
+.gauge .num {
+  font-size: clamp(2rem, 11vw, 3rem);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.gauge .label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.gauge.over {
+  border-color: var(--bad);
+  background: var(--bad-wash);
+}
+.last {
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.events {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.event {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+}
+.event img,
+.event .no-photo {
+  width: 112px;
+  height: 84px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.event div {
+  display: grid;
+  gap: 2px;
+  font-size: 0.9rem;
+  align-content: start;
+  min-width: 0;
+}
+.event .over {
+  color: var(--bad);
+  font-weight: 600;
+}
