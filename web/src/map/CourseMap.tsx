@@ -120,14 +120,30 @@ export default function CourseMap({ mode, track, controls, rider, focus, onStree
     const [fromLng, fromLat] = track[0]
     const [toLng, toLat] = track[track.length - 1]
     const along = (Math.atan2((toLng - fromLng) * Math.cos((fromLat * Math.PI) / 180), toLat - fromLat) * 180) / Math.PI
-    const { clientWidth, clientHeight } = holder.current!
-    const bearing = clientHeight >= clientWidth ? along : along - 90
-    map.current!.fitBounds(bounds, { padding: 64, pitch: 48, bearing, duration: 0, maxZoom: 18 })
-    if (reduceMotion()) return
+    // Size the view from the course's own length, so a diagonal street is not framed by its wasteful square box.
+    const centre = bounds.getCenter()
+    const lengthM = Math.max(
+      40,
+      111_320 * Math.hypot(toLat - fromLat, (toLng - fromLng) * Math.cos((fromLat * Math.PI) / 180)),
+    )
+    const frame = () => {
+      const { clientWidth, clientHeight } = holder.current!
+      const tall = clientHeight >= clientWidth
+      const metresPerPixel = lengthM / (Math.max(clientWidth, clientHeight) * 0.62)
+      const zoom = Math.log2((78_271.517 * Math.cos((centre.lat * Math.PI) / 180)) / metresPerPixel)
+      map.current?.jumpTo({ center: centre, zoom: Math.min(zoom, 18.5), pitch: 48, bearing: tall ? along : along - 90 })
+    }
+    frame()
+    // Rotating the phone or resizing the window re-frames the course.
+    const instance = map.current!
+    instance.on('resize', frame)
+    const stopFraming = () => instance.off('resize', frame)
+    if (reduceMotion()) return stopFraming
     const state = { t: 0 }
     const tween = gsap.to(state, { t: 1, duration: 2.6, ease: 'power2.inOut', delay: 0.25, onUpdate: () => setDrawn(state.t) })
     return () => {
       tween.kill()
+      stopFraming()
     }
     // Runs once when the finished ride is first shown.
     // eslint-disable-next-line react-hooks/exhaustive-deps

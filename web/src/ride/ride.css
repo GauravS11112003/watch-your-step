@@ -349,8 +349,8 @@
 }
 .map-window.overview {
   flex: none;
-  height: 46dvh;
-  min-height: 300px;
+  /* A fixed band on phones: it must not grow with a very tall window. */
+  height: clamp(300px, 46dvh, 440px);
   border-top: 2px solid var(--course);
 }
 

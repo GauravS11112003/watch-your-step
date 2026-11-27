@@ -327,4 +327,10 @@
     margin-left: 0;
     width: 100%;
   }
+  .score thead th {
+    width: 6.5rem;
+  }
+  .score td.figure {
+    font-size: 2rem;
+  }
 }
