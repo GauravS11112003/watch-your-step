@@ -51,7 +51,10 @@ export interface SensorSnapshot {
 export type Side = 'device' | 'cloud'
 
 /** Cloud model. No billing needed. Will move to Remote Config. */
-export const CLOUD_MODEL = 'gemini-3.8-flash'
+export const CLOUD_MODEL = 'gemini-4-hydrogen'
+
+/** Give up on a cloud call after this long, so the page never hangs on a slow model. */
+const CLOUD_TIMEOUT_MS = 30_000
 
 // The output shape, written twice because the two sides take different formats:
 // Chrome's on-device model takes plain JSON Schema, the cloud takes the SDK's Schema.
@@ -98,7 +101,7 @@ export function modelFor(side: Side): GenerativeModel {
         temperature: 0,
       },
     },
-  })
+  }, { timeout: CLOUD_TIMEOUT_MS })
   return models[side]
 }
 

@@ -12,7 +12,12 @@
     "dev:phone": "vite --host --mode phone"
   },
   "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",
+    "@fontsource-variable/big-shoulders": "^5.3.0",
+    "@gsap/react": "^2.1.2",
     "firebase": "^13.4.0",
+    "gsap": "^3.15.1",
+    "maplibre-gl": "^6.19.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

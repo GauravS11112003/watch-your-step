@@ -48,10 +48,36 @@ export interface LiveReading {
   gpsAccuracyM: number | null
   /** False until the motion sensor has delivered data. */
   sensorAlive: boolean
+  position: { lat: number; lng: number } | null
+  /** Direction of travel in degrees clockwise from north, from the GPS path. */
+  bearing: number | null
 }
 
-export class RideSession {
+/** What the ride screen needs from a ride, real or simulated. */
+export interface RideSource {
   readonly ride: Ride
+  readonly simulated: boolean
+  readonly events: RideEvent[]
+  onEvent: (event: RideEvent) => void
+  listen(): void
+  setLevel(): boolean
+  begin(): Promise<void>
+  end(): Promise<void>
+  live(): LiveReading
+}
+
+/** Compass direction from one point to the next, in degrees. */
+export function bearingBetween(lat1: number, lng1: number, lat2: number, lng2: number): number {
+  const rad = Math.PI / 180
+  const y = Math.sin((lng2 - lng1) * rad) * Math.cos(lat2 * rad)
+  const x = Math.cos(lat1 * rad) * Math.sin(lat2 * rad) - Math.sin(lat1 * rad) * Math.cos(lat2 * rad) * Math.cos((lng2 - lng1) * rad)
+  return (Math.atan2(y, x) / rad + 360) % 360
+}
+
+export class RideSession implements RideSource {
+  readonly ride: Ride
+  readonly simulated = false
+  readonly events: RideEvent[] = []
   onEvent: (event: RideEvent) => void = () => {}
 
   private gravity: Vec3 | null = null
@@ -61,6 +87,7 @@ export class RideSession {
   private running = false
   private bumps = 0
   private slopeFlags = 0
+  private bearing: number | null = null
 
   private readonly jolts: JoltDetector
   private readonly slopeWatch = new SustainedDetector(SLOPE_FLAG_PCT)
@@ -73,7 +100,7 @@ export class RideSession {
   private readonly frames: FrameBuffer | null
 
   constructor(profile: ProfileId, video: HTMLVideoElement | null) {
-    this.ride = { id: crypto.randomUUID(), profile, startedAt: Date.now(), endedAt: null, distanceM: 0 }
+    this.ride = { id: crypto.randomUUID(), profile, startedAt: Date.now(), endedAt: null, distanceM: 0, track: [] }
     this.jolts = new JoltDetector(PROFILES[profile].joltG)
     this.frames = video ? new FrameBuffer(video) : null
   }
@@ -128,6 +155,8 @@ export class RideSession {
       distanceM: this.ride.distanceM,
       gpsAccuracyM: this.fix?.coords.accuracy ?? null,
       sensorAlive: this.gravity !== null,
+      position: this.fix ? { lat: this.fix.coords.latitude, lng: this.fix.coords.longitude } : null,
+      bearing: this.bearing,
     }
   }
 
@@ -181,6 +210,7 @@ export class RideSession {
     const event: RideEvent = {
       id: crypto.randomUUID(),
       rideId: this.ride.id,
+      n: this.events.length + 1,
       kind,
       at: Date.now() - (performance.now() - t),
       peakG,
@@ -193,6 +223,7 @@ export class RideSession {
       photo: frame?.blob ?? null,
       photoLeadMs: frame?.leadMs ?? null,
     }
+    this.events.push(event)
     await saveEvent(event)
     this.onEvent(event)
   }
@@ -211,8 +242,10 @@ export class RideSession {
       // Skip GPS jitter while standing still.
       if (step < Math.max(3, position.coords.accuracy / 2)) return
       this.ride.distanceM += step
+      this.bearing = bearingBetween(last.coords.latitude, last.coords.longitude, position.coords.latitude, position.coords.longitude)
     }
     this.lastCounted = position
+    this.ride.track.push([position.coords.longitude, position.coords.latitude])
   }
 
   /** The screen lock is dropped whenever the page is hidden, so ask again on return. */

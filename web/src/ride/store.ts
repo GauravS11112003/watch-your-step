@@ -9,6 +9,8 @@ export interface Ride {
   startedAt: number
   endedAt: number | null
   distanceM: number
+  /** The GPS path as [longitude, latitude] pairs. */
+  track: [number, number][]
 }
 
 export type EventKind = 'jolt' | 'slope' | 'cross_slope'
@@ -16,6 +18,8 @@ export type EventKind = 'jolt' | 'slope' | 'cross_slope'
 export interface RideEvent {
   id: string
   rideId: string
+  /** Its number on the course: 1 for the first spot noted, and so on. */
+  n: number
   kind: EventKind
   /** Wall-clock time, ms since 1970. */
   at: number

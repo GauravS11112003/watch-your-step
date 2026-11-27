@@ -34,7 +34,7 @@ if (firebaseConfigured) {
       env.VITE_APPCHECK_DEBUG_TOKEN || true
   }
   initializeAppCheck(app, {
-    provider: new ReCaptchaEnterpriseProvider(env.VITE_RECAPTCHA_ENTERPRISE_SITE_KEY ?? 'debug-only'),
+    provider: new ReCaptchaEnterpriseProvider(env.VITE_RECAPTCHA_ENTERPRISE_SITE_KEY || 'debug-only'),
     isTokenAutoRefreshEnabled: true,
   })
 }

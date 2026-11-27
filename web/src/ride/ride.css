@@ -1,190 +1,483 @@
 /* Ride mode is read outdoors, at arm's length, on a shaking phone:
-   big type, strong contrast, large tap targets. */
+   white paper, black and purple ink, big condensed figures, 64px actions. */
 
 .ride {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
   position: relative;
+  background: var(--paper);
 }
 
-.ride .panel {
+/* The start screen sits on contour lines, like the margin of a map sheet. */
+.stage-intro::before,
+.stage-level::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../assets/contours.svg') center / 720px;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.sheet {
+  position: relative;
+  flex: 1;
   width: 100%;
-  max-width: 560px;
+  max-width: 600px;
   margin: 0 auto;
-  padding: 32px 20px calc(28px + env(safe-area-inset-bottom));
+  padding: 28px 20px calc(24px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  flex: 1;
+  gap: 20px;
 }
-
-.ride h1 {
-  font-size: clamp(1.9rem, 8vw, 2.6rem);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-  margin: 0;
+.sheet h1 {
+  font-size: 3.5rem;
+  color: var(--course);
 }
-.ride h2 {
-  font-size: 1.5rem;
-  margin: 0;
+.sheet h2 {
+  font-size: 2.5rem;
+  color: var(--course);
 }
-.ride p {
-  margin: 0;
+.lede {
+  font-size: 1.125rem;
+  max-width: 34rem;
 }
-.ride .fine {
-  font-size: 0.85rem;
-  color: var(--muted);
+.fine {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
 }
-.ride .warn {
-  background: var(--accent-wash);
-  border-left: 4px solid var(--accent);
-  padding: 10px 12px;
-  border-radius: 6px;
-  font-size: 0.95rem;
-}
-
-button.big {
-  font-size: 1.15rem;
-  font-weight: 650;
-  padding: 18px 20px;
-  border-radius: 14px;
-  width: 100%;
+.actions {
   margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
 }
-button.stop {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
+.actions .textlink {
+  min-height: 44px;
 }
 
+/* Profile choice: a short table with one row picked. */
 .profiles {
   min-width: 0;
-  border: 0;
+  margin: 4px 0 0;
   padding: 0;
-  margin: 8px 0 0;
-  display: grid;
-  gap: 8px;
+  border: 0;
 }
 .profiles legend {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--muted);
   padding: 0;
   margin-bottom: 8px;
 }
 .profiles label {
   display: grid;
-  grid-template-columns: auto 1fr;
-  column-gap: 12px;
+  grid-template-columns: 28px 5.5rem 1fr;
   align-items: center;
-  padding: 14px;
-  border: 2px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
+  column-gap: 10px;
+  min-height: 64px;
+  padding: 8px 12px;
+  border-top: 1.5px solid var(--course-rule);
+  background: var(--paper);
   cursor: pointer;
+  transition: background-color 160ms ease;
+}
+.profiles label:last-of-type {
+  border-bottom: 1.5px solid var(--course-rule);
 }
 .profiles label.chosen {
-  border-color: var(--accent);
-  background: var(--accent-wash);
+  background: var(--course-wash);
 }
 .profiles input {
-  grid-row: span 2;
-  width: 20px;
-  height: 20px;
-  accent-color: var(--accent-ink);
+  width: 22px;
+  height: 22px;
+  margin: 0;
 }
-.profiles span {
-  font-size: 0.88rem;
-  color: var(--muted);
+.profile-name {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.chosen .profile-name {
+  color: var(--course);
+}
+.profile-hint {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
 }
 
-/* Camera preview */
-.preview {
-  width: 100%;
-  object-fit: cover;
-  background: #000;
-  display: block;
+/* The three symbols the map will use. */
+.key {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-size: 1rem;
 }
-.preview.hidden {
+.key li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.key svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: var(--course);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* ---------- Camera ---------- */
+
+.camera {
   display: none;
+  object-fit: cover;
+  background: var(--ink);
 }
-.preview.level {
-  height: 38dvh;
+.stage-level.has-camera .camera {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 36dvh;
+  border-bottom: 2px solid var(--course);
 }
-.preview.riding {
-  height: 26dvh;
+.stage-riding.has-camera .camera {
+  display: block;
+  position: absolute;
+  z-index: 3;
+  top: 64px;
+  right: 10px;
+  width: 104px;
+  height: 78px;
+  border: 2px solid var(--paper);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgb(27 26 31 / 0.35);
 }
 
-.gauges {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+/* ---------- Set level ---------- */
+
+.notice {
+  padding: 10px 12px;
+  border: 1.5px solid var(--contour);
+  border-radius: 6px;
+  background: var(--contour-wash);
+}
+.checks {
+  margin: 0;
+  background: var(--paper);
+}
+.checks div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1.5px solid var(--course-rule);
+}
+.checks div:last-child {
+  border-bottom: 1.5px solid var(--course-rule);
+}
+.checks dt {
+  color: var(--ink-soft);
+}
+.checks dd {
+  margin: 0;
+  font-weight: 650;
+}
+
+/* ---------- Riding ---------- */
+
+.riding {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.stretch {
+  flex: none;
+  display: flex;
+  align-items: center;
   gap: 10px;
+  min-height: 54px;
+  padding: 0 16px;
+  background: var(--margin);
+  border-bottom: 2px solid var(--course);
+  color: var(--course);
 }
-.gauge {
-  background: var(--surface);
-  border: 2px solid var(--line);
-  border-radius: 14px;
-  padding: 14px 12px;
+.stretch p {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 1.0625rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tag {
+  flex: none;
+  padding: 2px 8px;
+  border: 1.5px solid var(--contour);
+  border-radius: 4px;
+  color: var(--contour);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.map-window {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-bottom: 2px solid var(--course);
+}
+.map-window .course-map {
+  position: absolute;
+  inset: 0;
+}
+.map-wait {
+  position: absolute;
+  inset: auto 12px 12px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--paper);
+  border: 1.5px solid var(--course-rule);
+  font-size: 0.9375rem;
+}
+
+.readout {
+  flex: none;
+  padding: 12px 16px 0;
+}
+.figures {
   display: grid;
-  gap: 2px;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  margin: 0;
 }
-.gauge .num {
-  font-size: clamp(2rem, 11vw, 3rem);
-  font-weight: 750;
-  letter-spacing: -0.03em;
-  line-height: 1;
+.figures div {
+  padding: 0 12px;
+  border-left: 1.5px solid var(--course-rule);
+}
+.figures div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.figures dd {
+  margin: 4px 0 0;
+  font-size: 3.25rem;
+  white-space: nowrap;
+}
+.figures small {
+  margin-left: 4px;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.figures .over dd {
+  color: var(--contour);
+}
+
+.tilt {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--course-rule);
+  border-radius: 6px;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+.tilt .figure {
+  font-size: 2.25rem;
+}
+.tilt-note {
+  margin-left: auto;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+.tilt.out-of-bounds {
+  border-color: var(--course);
+}
+.tilt.out-of-bounds .tilt-note {
+  color: var(--course-deep);
+  font-weight: 700;
+}
+
+.last {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 8px;
+  font-size: 1.0625rem;
+}
+
+/* End ride stands alone, so it is never hit by accident. */
+.end {
+  flex: none;
+  margin-top: 14px;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  border-top: 1.5px solid var(--rule);
+  background: var(--margin);
+}
+
+/* ---------- Summary ---------- */
+
+.summary {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.summary-head {
+  padding: 24px 20px 20px;
+}
+.summary-head h1 {
+  font-size: 3rem;
+  color: var(--course);
+}
+.summary-head .lede {
+  margin-top: 10px;
+}
+.map-window.overview {
+  flex: none;
+  height: 46dvh;
+  min-height: 300px;
+  border-top: 2px solid var(--course);
+}
+
+.spots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.spot {
+  padding: 0 20px 14px;
+  border-bottom: 1.5px solid var(--course-rule);
+  transition: background-color 200ms ease;
+}
+.spot.active {
+  background: var(--course-wash);
+}
+.spot-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.spot-main:disabled {
+  cursor: default;
+}
+.spot-title {
+  flex: 1;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.spot-figure {
+  font-size: 1.75rem;
+  color: var(--course);
+}
+.spot-facts {
+  margin: 0 0 0 46px;
+  display: grid;
+  gap: 4px;
+  font-size: 0.9375rem;
+}
+.spot-facts div {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 8px;
+}
+.spot-facts dt {
+  color: var(--ink-soft);
+}
+.spot-facts dd {
+  margin: 0;
+  font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
-.gauge .label {
-  font-size: 0.85rem;
-  color: var(--muted);
+.spot-facts small {
+  margin-left: 8px;
+  font-weight: 400;
+  color: var(--ink-soft);
 }
-.gauge.over {
-  border-color: var(--bad);
-  background: var(--bad-wash);
+.spot-facts .over dd,
+.spot-facts .over small {
+  color: var(--contour);
 }
-.last {
-  font-size: 1rem;
-  color: var(--muted);
+.spot img {
+  display: block;
+  width: min(100%, 360px);
+  margin: 10px 0 0 46px;
+  border-radius: 6px;
+}
+.no-photo {
+  margin: 6px 0 0 46px;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+.summary-foot {
+  display: grid;
+  gap: 16px;
+  padding: 20px 20px calc(24px + env(safe-area-inset-bottom));
 }
 
-.events {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 10px;
+/* On a wide screen the map holds the left and the list scrolls beside it. */
+@media (min-width: 900px) {
+  .summary {
+    grid-template-columns: minmax(0, 1.25fr) minmax(360px, 1fr);
+    grid-template-rows: auto 1fr auto;
+    align-content: start;
+  }
+  .summary-head,
+  .spots,
+  .summary-foot {
+    grid-column: 2;
+  }
+  .map-window.overview {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    position: sticky;
+    top: 0;
+    height: calc(100dvh - 58px);
+    border-top: 0;
+    border-bottom: 0;
+    border-right: 2px solid var(--course);
+  }
+  .sheet h1 {
+    font-size: 4.5rem;
+  }
 }
-.event {
-  display: grid;
-  grid-template-columns: 112px 1fr;
-  gap: 12px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 10px;
+
+@media (max-width: 640px) {
+  .overview .map-control {
+    --size: 28px;
+  }
 }
-.event img,
-.event .no-photo {
-  width: 112px;
-  height: 84px;
-  border-radius: 8px;
-  object-fit: cover;
-  background: var(--line);
-  display: grid;
-  place-items: center;
-  font-size: 0.78rem;
-  color: var(--muted);
-}
-.event div {
-  display: grid;
-  gap: 2px;
-  font-size: 0.9rem;
-  align-content: start;
-  min-width: 0;
-}
-.event .over {
-  color: var(--bad);
-  font-weight: 600;
+
+@media (max-width: 350px) {
+  .figures dd {
+    font-size: 2.75rem;
+  }
+  .sheet h1 {
+    font-size: 3rem;
+  }
 }

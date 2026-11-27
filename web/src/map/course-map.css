@@ -1,0 +1,52 @@
+.course-map {
+  position: relative;
+  background: var(--paper);
+  overflow: hidden;
+}
+.course-map-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+/* A numbered circle lands on the map: it settles in rather than popping from nothing. */
+.map-control {
+  --size: 34px;
+  padding: 0;
+  cursor: default;
+  box-shadow: 0 2px 6px rgb(27 26 31 / 0.28);
+  transition:
+    opacity 220ms var(--ease-out),
+    scale 220ms var(--ease-out),
+    background-color 160ms ease,
+    color 160ms ease;
+  @starting-style {
+    opacity: 0;
+    scale: 0.82;
+  }
+}
+button.map-control {
+  cursor: pointer;
+}
+/* A 44px touch area around the 34px circle. */
+button.map-control::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+.map-control.is-focus {
+  background: var(--course);
+  color: #fff;
+}
+
+.map-rider {
+  filter: drop-shadow(0 2px 4px rgb(27 26 31 / 0.35));
+}
+
+/* Attribution stays legible but quiet, in our own type. */
+.course-map .maplibregl-ctrl-attrib {
+  font-family: var(--text);
+  font-size: 11px;
+}
+.course-map .maplibregl-ctrl-attrib a {
+  color: var(--ink-soft);
+}

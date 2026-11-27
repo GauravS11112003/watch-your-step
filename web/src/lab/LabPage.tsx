@@ -15,6 +15,8 @@ import {
 import { deviceStatus, downloadDeviceModel, type DeviceStatus } from '../ai/device'
 import { prepareImage } from '../ai/image'
 import { firebaseConfigured } from '../firebase'
+import { BARRIER_INK, BarrierSymbol } from '../ui/legend'
+import { TopBar } from '../ui/TopBar'
 import './lab.css'
 
 interface Run {
@@ -189,191 +191,304 @@ export default function LabPage() {
 
   const labelled = items.filter((it) => it.truth).length
   const deviceReady = status === 'available'
+  const device = scoreOf(items, 'device')
+  const cloud = scoreOf(items, 'cloud')
 
   return (
-    <main className="lab">
-      <header className="lab-head">
-        <p className="eyebrow">Watch Your Step · vision test</p>
-        <h1>Can the model on this machine name a broken sidewalk?</h1>
-        <p className="lede">
-          Drop in photos, mark what each one really shows, then run both models. On-device runs stay on this
-          computer. Only “Run cloud” sends photos out.
-        </p>
-      </header>
-
-      <section className="status-row">
-        <div className={`status ${deviceReady ? 'ok' : 'warn'}`}>
-          <h2>On-device · Gemini Nano in Chrome</h2>
-          <p>{status ? STATUS_TEXT[status] : 'Checking…'}</p>
-          {(status === 'downloadable' || status === 'downloading') && progress === null && (
-            <button onClick={download}>Download model</button>
-          )}
-          {progress !== null && <progress value={progress} max={1} />}
-          {(status === 'unavailable' || status === 'unsupported') && (
-            <p className="hint">
-              In <code>chrome://flags</code> enable <em>Prompt API for Gemini Nano with Multimodal Input</em> and{' '}
-              <em>Gemma 4 for Built-in AI</em>, then restart Chrome.
-            </p>
-          )}
-        </div>
-        <div className={`status ${firebaseConfigured ? 'ok' : 'warn'}`}>
-          <h2>Cloud · {CLOUD_MODEL}</h2>
-          <p>
-            {firebaseConfigured
-              ? 'Firebase project connected.'
-              : 'No Firebase project connected yet, so cloud runs are switched off.'}
+    <>
+      <TopBar page="lab" />
+      <main className="lab">
+        <header className="lab-head">
+          <h1>Vision test</h1>
+          <p className="lede">
+            Can the model on this computer name a broken sidewalk? Add photos, mark what each one really shows, then
+            run both models. On-device runs stay on this computer. Only “Run cloud” sends photos out.
           </p>
-        </div>
-      </section>
+        </header>
 
-      <section
-        className={`drop ${dragging ? 'over' : ''}`}
-        onDragOver={(e) => {
-          e.preventDefault()
-          setDragging(true)
-        }}
-        onDragLeave={() => setDragging(false)}
-        onDrop={(e) => {
-          e.preventDefault()
-          setDragging(false)
-          void addFiles(e.dataTransfer.files)
-        }}
-      >
-        <p>
-          Drop sidewalk photos here, or{' '}
-          <button className="link" onClick={() => fileInput.current?.click()}>
-            choose files
-          </button>
-          . JPEG or PNG.
-        </p>
-        <input
-          ref={fileInput}
-          type="file"
-          accept="image/*"
-          multiple
-          hidden
-          onChange={(e) => {
-            if (e.target.files) void addFiles(e.target.files)
-            e.target.value = ''
-          }}
-        />
-        {skipped.length > 0 && (
-          <p className="error">
-            Could not open: {skipped.join(', ')}. iPhone HEIC photos need converting to JPEG first.
-          </p>
-        )}
-      </section>
+        <section aria-labelledby="models-title">
+          <h2 id="models-title">Models</h2>
+          <table className="models">
+            <tbody>
+              <tr>
+                <th scope="row">
+                  On-device
+                  <span>Gemini Nano inside this Chrome</span>
+                </th>
+                <td className={deviceReady ? 'state ready' : 'state'}>
+                  {status ? STATUS_TEXT[status] : 'Checking…'}
+                  {(status === 'unavailable' || status === 'unsupported') && (
+                    <small>
+                      In <code>chrome://flags</code> enable <em>Prompt API for Gemini Nano with Multimodal Input</em>{' '}
+                      and <em>Gemma 4 for Built-in AI</em>, then restart Chrome.
+                    </small>
+                  )}
+                </td>
+                <td className="act">
+                  {(status === 'downloadable' || status === 'downloading') && progress === null && (
+                    <button className="btn" onClick={download}>
+                      Download model
+                    </button>
+                  )}
+                  {progress !== null && (
+                    <label className="download">
+                      Downloading {Math.round(progress * 100)}%
+                      <progress value={progress} max={1} />
+                    </label>
+                  )}
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  Cloud
+                  <span>{CLOUD_MODEL} through Firebase AI Logic</span>
+                </th>
+                <td className={firebaseConfigured ? 'state ready' : 'state'}>
+                  {firebaseConfigured
+                    ? 'Firebase project connected.'
+                    : 'No Firebase project connected yet, so cloud runs are switched off.'}
+                </td>
+                <td className="act" />
+              </tr>
+            </tbody>
+          </table>
+        </section>
 
-      {items.length > 0 && (
-        <>
-          <section className="actions">
-            <button className="primary" disabled={!deviceReady || busy !== null} onClick={() => runAll('device')}>
-              {busy === 'device' ? 'Running on-device…' : 'Run on-device'}
-            </button>
-            <button disabled={!firebaseConfigured || busy !== null} onClick={() => runAll('cloud')}>
-              {busy === 'cloud' ? 'Running cloud…' : 'Run cloud'}
-            </button>
-            <button onClick={exportResults}>Export results</button>
-            <button
-              className="quiet"
-              disabled={busy !== null}
-              onClick={() => {
-                setItems([])
-                setSkipped([])
-              }}
-            >
-              Clear photos
-            </button>
-            <span className="count">
-              {items.length} photos · {labelled} marked
-            </span>
-          </section>
-
-          <section className="scores">
-            <ScoreCard title="On-device" score={scoreOf(items, 'device')} />
-            <ScoreCard title="Cloud" score={scoreOf(items, 'cloud')} />
-          </section>
-
-          <ul className="rows">
-            {items.map((it) => (
-              <li key={it.id} className="row">
-                <img src={it.url} alt="" />
-                <div className="truth">
-                  <span className="name">{it.name}</span>
-                  <label>
-                    What it really shows
-                    <select value={it.truth} onChange={(e) => patch(it.id, { truth: e.target.value as Barrier | '' })}>
-                      <option value="">Not marked</option>
-                      {BARRIERS.map((b) => (
-                        <option key={b} value={b}>
-                          {BARRIER_NAMES[b]}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <label className="check">
-                    <input
-                      type="checkbox"
-                      checked={it.truthPerson}
-                      onChange={(e) => patch(it.id, { truthPerson: e.target.checked })}
-                    />
-                    A person is in the photo
-                  </label>
-                </div>
-                <RunCell title="On-device" run={it.device} item={it} />
-                <RunCell title="Cloud" run={it.cloud} item={it} />
+        <section aria-labelledby="legend-title">
+          <h2 id="legend-title">Legend</h2>
+          <ul className="legend">
+            {BARRIERS.map((b) => (
+              <li key={b}>
+                <BarrierSymbol barrier={b} />
+                <span>
+                  <strong>{BARRIER_NAMES[b]}</strong>
+                  {BARRIER_INK[b].meaning}
+                </span>
               </li>
             ))}
           </ul>
+        </section>
+
+        <section
+          className={`drop ${dragging ? 'over' : ''}`}
+          onDragOver={(e) => {
+            e.preventDefault()
+            setDragging(true)
+          }}
+          onDragLeave={() => setDragging(false)}
+          onDrop={(e) => {
+            e.preventDefault()
+            setDragging(false)
+            void addFiles(e.dataTransfer.files)
+          }}
+        >
+          <p>
+            Drop sidewalk photos here, or{' '}
+            <button className="textlink" onClick={() => fileInput.current?.click()}>
+              choose files
+            </button>
+            . JPEG or PNG.
+          </p>
+          <input
+            ref={fileInput}
+            type="file"
+            accept="image/*"
+            multiple
+            hidden
+            onChange={(e) => {
+              if (e.target.files) void addFiles(e.target.files)
+              e.target.value = ''
+            }}
+          />
+          {skipped.length > 0 && (
+            <p className="problem" role="alert">
+              Could not open: {skipped.join(', ')}. iPhone HEIC photos need converting to JPEG first.
+            </p>
+          )}
+        </section>
+
+        {items.length > 0 && (
+          <>
+            <div className="toolbar">
+              <button className="btn primary" disabled={!deviceReady || busy !== null} onClick={() => runAll('device')}>
+                {busy === 'device' ? 'Running on-device…' : 'Run on-device'}
+              </button>
+              <button className="btn" disabled={!firebaseConfigured || busy !== null} onClick={() => runAll('cloud')}>
+                {busy === 'cloud' ? 'Running cloud…' : 'Run cloud'}
+              </button>
+              <button className="btn" onClick={exportResults}>
+                Export results
+              </button>
+              <button
+                className="btn quiet"
+                disabled={busy !== null}
+                onClick={() => {
+                  setItems([])
+                  setSkipped([])
+                }}
+              >
+                Clear photos
+              </button>
+              <span className="count">
+                {items.length} photos, {labelled} marked
+              </span>
+            </div>
+
+            <section aria-labelledby="score-title">
+              <h2 id="score-title">Score</h2>
+              <table className="score">
+                <thead>
+                  <tr>
+                    <td />
+                    <th scope="col">On-device</th>
+                    <th scope="col">Cloud</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Right answers</th>
+                    <td className={device.judged ? 'figure' : ''}>{device.judged ? `${device.correct} / ${device.judged}` : '–'}</td>
+                    <td className={cloud.judged ? 'figure' : ''}>{cloud.judged ? `${cloud.correct} / ${cloud.judged}` : '–'}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Against the {PASS_RATE * 100}% bar</th>
+                    <td>{verdict(device)}</td>
+                    <td>{verdict(cloud)}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Typical time per photo</th>
+                    <td>{device.medianMs !== null ? `${(device.medianMs / 1000).toFixed(1)} s` : '–'}</td>
+                    <td>{cloud.medianMs !== null ? `${(cloud.medianMs / 1000).toFixed(1)} s` : '–'}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">People spotted</th>
+                    <td>{device.peoplePhotos ? `${device.peopleCaught} of ${device.peoplePhotos}` : '–'}</td>
+                    <td>{cloud.peoplePhotos ? `${cloud.peopleCaught} of ${cloud.peoplePhotos}` : '–'}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Failed runs</th>
+                    <td>{device.errors}</td>
+                    <td>{cloud.errors}</td>
+                  </tr>
+                </tbody>
+              </table>
+              {device.judged === 0 && cloud.judged === 0 && (
+                <p className="hint">Mark what each photo really shows, then run a model, to get a score.</p>
+              )}
+            </section>
+
+            <section aria-labelledby="photos-title">
+              <h2 id="photos-title">Photos</h2>
+              <table className="photos">
+                <thead>
+                  <tr>
+                    <th scope="col">Photo</th>
+                    <th scope="col">What it really shows</th>
+                    <th scope="col">On-device says</th>
+                    <th scope="col">Cloud says</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {items.map((it) => (
+                    <tr key={it.id}>
+                      <td className="thumb">
+                        <img src={it.url} alt="" />
+                        <span title={it.name}>{it.name}</span>
+                      </td>
+                      <td className="truth">
+                        <label>
+                          <span className="sr-only">What {it.name} really shows</span>
+                          <select value={it.truth} onChange={(e) => patch(it.id, { truth: e.target.value as Barrier | '' })}>
+                            <option value="">Not marked</option>
+                            {BARRIERS.map((b) => (
+                              <option key={b} value={b}>
+                                {BARRIER_NAMES[b]}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                        <label className="check">
+                          <input
+                            type="checkbox"
+                            checked={it.truthPerson}
+                            onChange={(e) => patch(it.id, { truthPerson: e.target.checked })}
+                          />
+                          A person is in the photo
+                        </label>
+                      </td>
+                      <RunCell side="On-device says" run={it.device} item={it} />
+                      <RunCell side="Cloud says" run={it.cloud} item={it} />
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          </>
+        )}
+      </main>
+    </>
+  )
+}
+
+function verdict(score: ReturnType<typeof scoreOf>) {
+  if (!score.judged) return '–'
+  const rate = score.correct / score.judged
+  const pass = rate >= PASS_RATE
+  return (
+    <span className={pass ? 'verdict pass' : 'verdict'}>
+      <Tick ok={pass} />
+      {Math.round(rate * 100)}%, {pass ? 'clears it' : 'below it'}
+    </span>
+  )
+}
+
+/** A punched control for right, a cross for wrong: shape as well as colour. */
+function Tick({ ok }: { ok: boolean }) {
+  return (
+    <svg className="tick" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+      {ok ? (
+        <>
+          <circle cx="11" cy="11" r="10" fill="var(--course)" />
+          <path d="M6 11.5 L9.7 15 L16 7.5" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+        </>
+      ) : (
+        <>
+          <circle cx="11" cy="11" r="9.5" fill="var(--paper)" stroke="var(--ink)" strokeWidth="1.5" />
+          <path d="M7 7 L15 15 M15 7 L7 15" stroke="var(--ink)" strokeWidth="2.4" strokeLinecap="round" />
         </>
       )}
-    </main>
+    </svg>
   )
 }
 
-function ScoreCard({ title, score }: { title: string; score: ReturnType<typeof scoreOf> }) {
-  const rate = score.judged ? score.correct / score.judged : null
-  const verdict = rate === null ? '' : rate >= PASS_RATE ? 'pass' : 'fail'
+function RunCell({ side, run, item }: { side: string; run: Run; item: Item }) {
+  const judged = run.status === 'done' && item.truth !== ''
+  const right = judged && run.reading!.barrier === item.truth
   return (
-    <div className={`score ${verdict}`}>
-      <h3>{title}</h3>
-      <p className="big">{score.judged ? `${score.correct} / ${score.judged}` : '–'}</p>
-      <p>
-        {rate === null
-          ? 'Mark the photos and run to get a score.'
-          : `${Math.round(rate * 100)}% right · bar is ${PASS_RATE * 100}%`}
-      </p>
-      {score.medianMs !== null && <p>Typical time: {(score.medianMs / 1000).toFixed(1)} s per photo</p>}
-      {score.peoplePhotos > 0 && (
-        <p>
-          People spotted: {score.peopleCaught} of {score.peoplePhotos}
-        </p>
-      )}
-      {score.errors > 0 && <p className="error">{score.errors} failed</p>}
-    </div>
-  )
-}
-
-function RunCell({ title, run, item }: { title: string; run: Run; item: Item }) {
-  let mark = ''
-  if (run.status === 'done' && item.truth) mark = run.reading!.barrier === item.truth ? 'right' : 'wrong'
-  return (
-    <div className={`cell ${mark}`}>
-      <span className="cell-title">{title}</span>
-      {run.status === 'idle' && <span className="muted">Not run</span>}
-      {run.status === 'running' && <span className="muted">Running…</span>}
-      {run.status === 'error' && <span className="error">{run.error}</span>}
+    <td className={`run ${judged ? (right ? 'right' : 'wrong') : ''}`} data-side={side}>
+      {run.status === 'idle' && <span className="quiet-text">Not run</span>}
+      {run.status === 'running' && <span className="quiet-text">Running…</span>}
+      {run.status === 'error' && <span className="problem">{run.error}</span>}
       {run.status === 'done' && (
         <>
-          <strong>{BARRIER_NAMES[run.reading!.barrier]}</strong>
+          <span className="answer">
+            <BarrierSymbol barrier={run.reading!.barrier} size={24} />
+            <strong>{BARRIER_NAMES[run.reading!.barrier]}</strong>
+          </span>
           <span>
-            {run.reading!.severity} severity · {run.reading!.person_visible ? 'person seen' : 'no person'}
+            {run.reading!.severity} severity, {run.reading!.person_visible ? 'person seen' : 'no person'}
           </span>
-          <span className="muted">
-            {(run.ms! / 1000).toFixed(1)} s · ran {run.source === 'on_device' ? 'on this device' : 'in the cloud'}
+          <span className={run.source === 'on_device' ? 'where' : 'where cloud'}>
+            {(run.ms! / 1000).toFixed(1)} s, {run.source === 'on_device' ? 'ran on this device' : 'ran in the cloud'}
           </span>
+          {judged && (
+            <span className="mark">
+              <Tick ok={right} />
+              {right ? 'Right' : 'Wrong'}
+            </span>
+          )}
         </>
       )}
-    </div>
+    </td>
   )
 }

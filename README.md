@@ -12,12 +12,18 @@ This project is being built in the open. What exists today:
 
 | Part | State |
 | --- | --- |
-| Vision test page (on-device vs cloud accuracy on sidewalk photos) | Built. Results not yet measured. |
-| Ride mode (bumps, slope, GPS, camera buffer, saved on the phone) | Built. Math is unit-tested. Not yet run on a real phone. |
+| Vision test page (on-device vs cloud accuracy on sidewalk photos) | Built. Cloud path verified end to end (Firebase AI Logic, App Check, structured output). On-device path not yet run. Accuracy not yet measured. |
+| Ride mode (bumps, slope, GPS, camera buffer, live 3D course map) | Built. Math is unit-tested. Screens verified with a simulated ride. Not yet run on a real phone. |
 | Review desk, shared map, repair requests | Not built yet |
 | Android and iPhone apps | Not built yet |
 
 Nothing here is claimed to work on a device until it has been run on that device. This section will list what was and was not tested on real hardware.
+
+No wheels handy? The start screen has a **simulated ride**. It is labelled as simulated on every screen, takes no photos and saves nothing.
+
+## Design
+
+The interface is drawn as an orienteering map and its legend. White is passable ground. Purple is everything about your own ride: the line, the numbered circle at each spot the phone noted, the main actions. Green means surface trouble, brown means slope, black means something built in the way. The map is MapLibre GL over OpenStreetMap vector tiles from OpenFreeMap, with no API key. The product record is in [PRODUCT.md](PRODUCT.md).
 
 ## Run it
 
