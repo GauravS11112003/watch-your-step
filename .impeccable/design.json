@@ -1,0 +1,707 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T00:00:00.000Z",
+  "title": "Design System: Watch Your Step",
+  "extensions": {
+    "colorMeta": {
+      "course": {
+        "role": "primary",
+        "displayName": "Course Purple",
+        "canonical": "#7b2cbf",
+        "tonalRamp": [
+          "#140027",
+          "#35045a",
+          "#5c1095",
+          "#8234c7",
+          "#a461eb",
+          "#c294fb",
+          "#dcc4fe",
+          "#f2eafe"
+        ]
+      },
+      "course-deep": {
+        "role": "primary",
+        "displayName": "Deep Course Purple",
+        "canonical": "#5c1f92",
+        "tonalRamp": [
+          "#130026",
+          "#35035b",
+          "#591f8d",
+          "#7c44b6",
+          "#9e6bda",
+          "#c096f7",
+          "#dbc5fc",
+          "#f2eafe"
+        ]
+      },
+      "course-wash": {
+        "role": "primary",
+        "displayName": "Course Wash",
+        "canonical": "#f2e8fb",
+        "tonalRamp": [
+          "#0d0911",
+          "#2a232f",
+          "#494150",
+          "#6b6272",
+          "#8e8595",
+          "#b2aab9",
+          "#d4ced9",
+          "#f0edf3"
+        ]
+      },
+      "course-rule": {
+        "role": "primary",
+        "displayName": "Course Hairline",
+        "canonical": "#cdb4e6",
+        "tonalRamp": [
+          "#10051a",
+          "#2f1d3e",
+          "#4f3a63",
+          "#725b87",
+          "#957eab",
+          "#b8a4cc",
+          "#d9cae8",
+          "#f3ebfc"
+        ]
+      },
+      "thicket-1": {
+        "role": "secondary",
+        "displayName": "Thicket Green, Pale",
+        "canonical": "#dbe3bc",
+        "tonalRamp": [
+          "#0a0d00",
+          "#25290e",
+          "#434929",
+          "#646a47",
+          "#878d6b",
+          "#acb294",
+          "#cfd4bd",
+          "#edf0e3"
+        ]
+      },
+      "thicket-2": {
+        "role": "secondary",
+        "displayName": "Thicket Green, Mid",
+        "canonical": "#a5b36a",
+        "tonalRamp": [
+          "#0a0d00",
+          "#242a01",
+          "#414b04",
+          "#626d24",
+          "#84914d",
+          "#a9b57b",
+          "#cdd7ab",
+          "#ecf2da"
+        ]
+      },
+      "thicket-3": {
+        "role": "secondary",
+        "displayName": "Thicket Green, Dark",
+        "canonical": "#5f7030",
+        "tonalRamp": [
+          "#080e00",
+          "#212b00",
+          "#3d4c0a",
+          "#5d6e2e",
+          "#809255",
+          "#a6b681",
+          "#cbd7b0",
+          "#ebf2dc"
+        ]
+      },
+      "ground-surface": {
+        "role": "secondary",
+        "displayName": "Felt Surface Green",
+        "canonical": "#8fa24f",
+        "tonalRamp": [
+          "#090d00",
+          "#222b00",
+          "#3f4c00",
+          "#5e6f16",
+          "#819245",
+          "#a6b775",
+          "#cbd8a7",
+          "#ebf3d8"
+        ]
+      },
+      "contour": {
+        "role": "secondary",
+        "displayName": "Contour Brown",
+        "canonical": "#8c5a2b",
+        "tonalRamp": [
+          "#170600",
+          "#3b1e01",
+          "#663804",
+          "#8b592a",
+          "#af7d51",
+          "#d0a47e",
+          "#eccaad",
+          "#feebdb"
+        ]
+      },
+      "contour-wash": {
+        "role": "secondary",
+        "displayName": "Contour Wash",
+        "canonical": "#f4e9dc",
+        "tonalRamp": [
+          "#0f0a06",
+          "#2c251d",
+          "#4c4339",
+          "#6e6459",
+          "#91877c",
+          "#b5aca2",
+          "#d6d0c8",
+          "#f1eee9"
+        ]
+      },
+      "water": {
+        "role": "tertiary",
+        "displayName": "Water Blue",
+        "canonical": "#5fa7d6",
+        "tonalRamp": [
+          "#000d19",
+          "#022a40",
+          "#084a6d",
+          "#216d99",
+          "#4d91bc",
+          "#7db6dc",
+          "#add7f5",
+          "#dff1ff"
+        ]
+      },
+      "water-ink": {
+        "role": "tertiary",
+        "displayName": "Water Blue Ink",
+        "canonical": "#2c6a9c",
+        "tonalRamp": [
+          "#000c1c",
+          "#012846",
+          "#044876",
+          "#2d6b9d",
+          "#558fc0",
+          "#82b4e0",
+          "#b1d6f7",
+          "#e1f1ff"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Map Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "margin": {
+        "role": "neutral",
+        "displayName": "Sheet Margin",
+        "canonical": "#f7f3ea",
+        "tonalRamp": [
+          "#0d0b08",
+          "#292621",
+          "#48453e",
+          "#69665e",
+          "#8c8981",
+          "#b1aea7",
+          "#d3d1cb",
+          "#f0eeeb"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1b1a1f",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#27262a",
+          "#45444a",
+          "#66656b",
+          "#89888e",
+          "#aeadb2",
+          "#d1d0d4",
+          "#eeeef0"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#57525e",
+        "tonalRamp": [
+          "#0c0a10",
+          "#28242d",
+          "#47434e",
+          "#696370",
+          "#8c8693",
+          "#b0acb7",
+          "#d3cfd8",
+          "#efedf2"
+        ]
+      },
+      "built": {
+        "role": "neutral",
+        "displayName": "Built Black",
+        "canonical": "#1b1a1f",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#27262a",
+          "#45444a",
+          "#66656b",
+          "#89888e",
+          "#aeadb2",
+          "#d1d0d4",
+          "#eeeef0"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Warm Hairline",
+        "canonical": "#e4ddd0",
+        "tonalRamp": [
+          "#0e0b06",
+          "#2a261e",
+          "#4a443a",
+          "#6b655a",
+          "#8e887d",
+          "#b3ada3",
+          "#d5d0c9",
+          "#f0eeea"
+        ]
+      },
+      "map-open-land": {
+        "role": "neutral",
+        "displayName": "Basemap Open Land",
+        "canonical": "#ffe490",
+        "tonalRamp": [
+          "#110a00",
+          "#302501",
+          "#544304",
+          "#7b640c",
+          "#9f8738",
+          "#c2ad6c",
+          "#e0d0a1",
+          "#f7eed4"
+        ]
+      },
+      "map-thicket": {
+        "role": "neutral",
+        "displayName": "Basemap Woods",
+        "canonical": "#c5d197",
+        "tonalRamp": [
+          "#0a0d00",
+          "#242a01",
+          "#424a15",
+          "#626c36",
+          "#858f5b",
+          "#aab486",
+          "#ced6b3",
+          "#edf1de"
+        ]
+      },
+      "map-water": {
+        "role": "tertiary",
+        "displayName": "Pale Water",
+        "canonical": "#bcdcf1",
+        "tonalRamp": [
+          "#010d15",
+          "#132936",
+          "#2e4959",
+          "#4d6a7d",
+          "#718ea0",
+          "#99b2c2",
+          "#c1d4e1",
+          "#e6f0f7"
+        ]
+      },
+      "map-road-minor": {
+        "role": "neutral",
+        "displayName": "Basemap Minor Road",
+        "canonical": "#f4f2f5",
+        "tonalRamp": [
+          "#0c0b0c",
+          "#272628",
+          "#464447",
+          "#676568",
+          "#8a888b",
+          "#afadaf",
+          "#d1d0d2",
+          "#efeeef"
+        ]
+      },
+      "map-road-major": {
+        "role": "neutral",
+        "displayName": "Basemap Major Road",
+        "canonical": "#eae7ec",
+        "tonalRamp": [
+          "#0c0b0d",
+          "#272629",
+          "#464448",
+          "#676569",
+          "#8a888c",
+          "#afadb1",
+          "#d2d0d3",
+          "#efeef0"
+        ]
+      },
+      "map-road-edge": {
+        "role": "neutral",
+        "displayName": "Basemap Road Edge",
+        "canonical": "#9a95a0",
+        "tonalRamp": [
+          "#0c0a0f",
+          "#28252c",
+          "#47434c",
+          "#68646e",
+          "#8b8791",
+          "#b0acb5",
+          "#d2cfd6",
+          "#efedf1"
+        ]
+      },
+      "map-footpath": {
+        "role": "neutral",
+        "displayName": "Basemap Footpath",
+        "canonical": "#4d4954",
+        "tonalRamp": [
+          "#0c0a0f",
+          "#28252d",
+          "#47434d",
+          "#68646f",
+          "#8b8792",
+          "#afacb6",
+          "#d2cfd7",
+          "#efedf2"
+        ]
+      },
+      "map-building": {
+        "role": "neutral",
+        "displayName": "Basemap Building",
+        "canonical": "#c9c5ce",
+        "tonalRamp": [
+          "#0c0a0e",
+          "#28252b",
+          "#47434b",
+          "#68646c",
+          "#8b878f",
+          "#afacb3",
+          "#d2d0d5",
+          "#efeef1"
+        ]
+      },
+      "map-label": {
+        "role": "neutral",
+        "displayName": "Basemap Street Name",
+        "canonical": "#33303a",
+        "tonalRamp": [
+          "#0c0a0f",
+          "#27252d",
+          "#46434d",
+          "#67646f",
+          "#8a8792",
+          "#afacb6",
+          "#d2cfd7",
+          "#efeef2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The page heading, uppercase, in Course Purple. 4.5rem on the start screen from 900px wide; 3rem on the ride summary."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "A step heading such as Set level. Desk section headings are 1.5rem over a 2px purple rule."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "The name of a row: a ride profile, a noted spot, a model. Uppercase."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Live readings and scores. Tabular lining numerals. 2.75rem for scores, 2.25rem for sideways tilt, 1.75rem for a spot reading."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Sentences. Fact values are weight 650."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The opening paragraph under a heading, no wider than 34rem (68ch on the desk)."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Hints, notes and secondary text in Soft Ink."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "The name above a figure, a form legend, a table column head. Uppercase, Soft Ink."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Button text, uppercase. 1.5rem on a big button."
+      }
+    },
+    "shadows": [
+      {
+        "name": "map-circle",
+        "value": "0 2px 6px rgb(27 26 31 / 0.28)",
+        "purpose": "A numbered circle placed on the map."
+      },
+      {
+        "name": "camera-inset",
+        "value": "0 2px 8px rgb(27 26 31 / 0.35)",
+        "purpose": "The small camera picture over the map while riding."
+      },
+      {
+        "name": "map-symbol",
+        "value": "drop-shadow(0 2px 4px rgb(27 26 31 / 0.35))",
+        "purpose": "The rider triangle (filter). The start and finish symbols use 0.3."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Button press and a numbered circle settling onto the map."
+      },
+      {
+        "name": "press",
+        "value": "140ms scale(0.97)",
+        "purpose": "A button being pressed."
+      },
+      {
+        "name": "ink-change",
+        "value": "160ms ease",
+        "purpose": "Hover and chosen-state colour changes."
+      },
+      {
+        "name": "state-wash",
+        "value": "200ms ease",
+        "purpose": "The sideways-tilt tile going out of bounds; a spot row becoming active."
+      },
+      {
+        "name": "circle-settle",
+        "value": "220ms opacity and scale from 0.82",
+        "purpose": "A new numbered circle landing on the map."
+      },
+      {
+        "name": "compass-turn",
+        "value": "600ms linear",
+        "purpose": "The north needle turning as the map turns. Ride mode."
+      },
+      {
+        "name": "follow-glide",
+        "value": "1000ms linear",
+        "purpose": "The map camera trailing the rider. Ride mode; instant with reduced motion."
+      },
+      {
+        "name": "course-draw",
+        "value": "2.6s power2.inOut after 0.25s",
+        "purpose": "The course drawing itself in on the after-ride overview. Skipped with reduced motion."
+      },
+      {
+        "name": "spot-fly",
+        "value": "1500ms",
+        "purpose": "The overview camera flying to a chosen spot. Instant with reduced motion."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "With the reduce-motion setting, every CSS transition and animation is cut to nothing."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tiny",
+        "value": "350px"
+      },
+      {
+        "name": "phone",
+        "value": "640px"
+      },
+      {
+        "name": "desk-tables",
+        "value": "820px"
+      },
+      {
+        "name": "two-column",
+        "value": "900px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action on a screen. Big (64px, full width) for ride actions.",
+      "html": "<button class=\"ds-btn ds-btn-primary ds-btn-big\">Get ready</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 48px; padding: 0 1.4em; border: 2px solid var(--course, #7b2cbf); border-radius: 6px; background: var(--paper, #fff); color: var(--course, #7b2cbf); font-family: var(--display, 'Big Shoulders Variable', 'Arial Narrow', sans-serif); text-transform: uppercase; font-weight: 800; font-size: 1.125rem; letter-spacing: 0.06em; cursor: pointer; transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease, color 160ms ease; } .ds-btn:hover:not(:disabled) { background: var(--course-wash, #f2e8fb); } .ds-btn:active:not(:disabled) { transform: scale(0.97); } .ds-btn:focus-visible { outline: 3px solid var(--course, #7b2cbf); outline-offset: 3px; } .ds-btn:disabled { border-color: var(--rule, #e4ddd0); background: var(--margin, #f7f3ea); color: #8d8794; cursor: not-allowed; } .ds-btn-primary { background: var(--course, #7b2cbf); color: #fff; } .ds-btn-primary:hover:not(:disabled) { background: var(--course-deep, #5c1f92); } .ds-btn-big { min-height: 64px; width: 100%; font-size: 1.5rem; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "The default button: secondary actions and End ride. Shown with its disabled state.",
+      "html": "<div class=\"ds-btn-row\"><button class=\"ds-btn\">Run cloud</button><button class=\"ds-btn\" disabled>Export results</button></div>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 48px; padding: 0 1.4em; border: 2px solid var(--course, #7b2cbf); border-radius: 6px; background: var(--paper, #fff); color: var(--course, #7b2cbf); font-family: var(--display, 'Big Shoulders Variable', 'Arial Narrow', sans-serif); text-transform: uppercase; font-weight: 800; font-size: 1.125rem; letter-spacing: 0.06em; cursor: pointer; transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease, color 160ms ease; } .ds-btn:hover:not(:disabled) { background: var(--course-wash, #f2e8fb); } .ds-btn:active:not(:disabled) { transform: scale(0.97); } .ds-btn:focus-visible { outline: 3px solid var(--course, #7b2cbf); outline-offset: 3px; } .ds-btn:disabled { border-color: var(--rule, #e4ddd0); background: var(--margin, #f7f3ea); color: #8d8794; cursor: not-allowed; } .ds-btn-row { display: flex; flex-wrap: wrap; gap: 10px; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "A low-stakes action with no visible edge, such as Clear photos.",
+      "html": "<button class=\"ds-btn ds-btn-quiet\">Clear photos</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 48px; padding: 0 1.4em; border: 2px solid var(--course, #7b2cbf); border-radius: 6px; background: var(--paper, #fff); color: var(--course, #7b2cbf); font-family: var(--display, 'Big Shoulders Variable', 'Arial Narrow', sans-serif); text-transform: uppercase; font-weight: 800; font-size: 1.125rem; letter-spacing: 0.06em; cursor: pointer; transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease, color 160ms ease; } .ds-btn:hover:not(:disabled) { background: var(--course-wash, #f2e8fb); } .ds-btn:active:not(:disabled) { transform: scale(0.97); } .ds-btn:focus-visible { outline: 3px solid var(--course, #7b2cbf); outline-offset: 3px; } .ds-btn:disabled { border-color: var(--rule, #e4ddd0); background: var(--margin, #f7f3ea); color: #8d8794; cursor: not-allowed; } .ds-btn-quiet { border-color: transparent; color: var(--ink-soft, #57525e); }"
+    },
+    {
+      "name": "Numbered Circle",
+      "kind": "custom",
+      "refersTo": "control",
+      "description": "The control circle: one per spot the phone felt. On the map the chosen circle fills purple.",
+      "html": "<div class=\"ds-control-row\"><span class=\"ds-control\">4</span><button class=\"ds-control ds-control-map\" aria-label=\"Spot 5: Steep slope, 9.1%\">5</button><button class=\"ds-control ds-control-map ds-control-focus\" aria-label=\"Spot 6: Bump, 0.48 g\">6</button></div>",
+      "css": ".ds-control { --size: 34px; flex: none; display: inline-grid; place-items: center; width: var(--size); height: var(--size); padding: 0; border: 3px solid var(--course, #7b2cbf); border-radius: 50%; background: var(--paper, #fff); color: var(--course, #7b2cbf); font-family: var(--display, 'Big Shoulders Variable', 'Arial Narrow', sans-serif); text-transform: uppercase; font-weight: 800; font-size: calc(var(--size) * 0.56); font-variant-numeric: tabular-nums; line-height: 1; } .ds-control-row { display: flex; align-items: center; gap: 16px; } .ds-control-map { cursor: pointer; box-shadow: 0 2px 6px rgb(27 26 31 / 0.28); transition: background-color 160ms ease, color 160ms ease; } .ds-control-map:hover, .ds-control-focus { background: var(--course, #7b2cbf); color: #fff; } .ds-control-map:focus-visible { outline: 3px solid var(--course, #7b2cbf); outline-offset: 3px; }"
+    },
+    {
+      "name": "Top Bar",
+      "kind": "nav",
+      "refersTo": "topbar",
+      "description": "The margin strip at the top of a sheet: mark, wordmark and page links. The links hide under 640px.",
+      "html": "<header class=\"ds-topbar\"><a class=\"ds-wordmark\" href=\"#/\"><svg width=\"30\" height=\"30\" viewBox=\"0 0 30 30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" aria-hidden=\"true\"><path d=\"M3 25 L8.5 13.5 L14 25 Z\" stroke-linejoin=\"round\"/><path d=\"M11.5 16.5 L18 10.5\" stroke-linecap=\"round\"/><circle cx=\"22\" cy=\"7.5\" r=\"4.6\"/></svg>Watch Your Step</a><nav class=\"ds-topbar-nav\" aria-label=\"Pages\"><a href=\"#/ride\" aria-current=\"page\">Ride</a><a href=\"#/lab\">Vision test</a></nav></header>",
+      "css": ".ds-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 0 20px; background: var(--margin, #f7f3ea); border-bottom: 2px solid var(--course, #7b2cbf); } .ds-wordmark { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display, 'Big Shoulders Variable', 'Arial Narrow', sans-serif); text-transform: uppercase; font-weight: 900; font-size: 1.5rem; letter-spacing: 0.02em; line-height: 1; color: var(--course, #7b2cbf); text-decoration: none; } .ds-topbar-nav { display: flex; gap: 4px; } .ds-topbar-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-family: var(--display, 'Big Shoulders Variable', 'Arial Narrow', sans-serif); text-transform: uppercase; font-weight: 700; font-size: 1.0625rem; letter-spacing: 0.06em; color: var(--ink, #1b1a1f); text-decoration: none; border-bottom: 3px solid transparent; } .ds-topbar-nav a:hover { color: var(--course, #7b2cbf); } .ds-topbar-nav a[aria-current='page'] { color: var(--course, #7b2cbf); border-bottom-color: var(--course, #7b2cbf); } .ds-wordmark:focus-visible, .ds-topbar-nav a:focus-visible { outline: 3px solid var(--course, #7b2cbf); outline-offset: 3px; border-radius: 4px; }"
+    },
+    {
+      "name": "Figure Row",
+      "kind": "custom",
+      "refersTo": "figure-row",
+      "description": "Live readings in equal columns split by purple hairlines. A slope over its limit turns brown.",
+      "html": "<dl class=\"ds-figures\"><div><dt>Bumps</dt><dd>3</dd></div><div><dt>Covered</dt><dd>0.17<small>mi</small></dd></div><div class=\"ds-figures-over\"><dt>Steep up</dt><dd>9.2%</dd></div></dl>",
+      "css": ".ds-figures { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin: 0; color: var(--ink, #1b1a1f); } .ds-figures div { padding: 0 12px; border-left: 1.5px solid var(--course-rule, #cdb4e6); } .ds-figures div:first-child { padding-left: 0; border-left: 0; } .ds-figures dt { font-family: var(--display, 'Big Shoulders Variable', 'Arial Narrow', sans-serif); text-transform: uppercase; font-weight: 700; font-size: 0.875rem; letter-spacing: 0.08em; color: var(--ink-soft, #57525e); } .ds-figures dd { margin: 4px 0 0; font-family: var(--display, 'Big Shoulders Variable', 'Arial Narrow', sans-serif); text-transform: uppercase; font-weight: 800; font-size: 3.25rem; line-height: 0.9; letter-spacing: 0.01em; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; } .ds-figures small { margin-left: 4px; font-size: 1.25rem; font-weight: 700; } .ds-figures-over dd { color: var(--contour, #8c5a2b); }"
+    },
+    {
+      "name": "Sideways Tilt Tile",
+      "kind": "custom",
+      "refersTo": "tilt",
+      "description": "One live reading with its limit. Over the limit it takes the purple out-of-bounds hatch.",
+      "html": "<div class=\"ds-tilt-stack\"><div class=\"ds-tilt\"><span class=\"ds-tilt-label\">Sideways tilt</span><span class=\"ds-tilt-figure\">1.2%</span><span class=\"ds-tilt-note\">Limit 2.1%</span></div><div class=\"ds-tilt ds-tilt-out\"><span class=\"ds-tilt-label\">Sideways tilt</span><span class=\"ds-tilt-figure\">4.6%</span><span class=\"ds-tilt-note\">Over the 2.1% limit</span></div></div>",
+      "css": ".ds-tilt-stack { display: grid; gap: 12px; } .ds-tilt { display: flex; align-items: baseline; gap: 12px; padding: 8px 12px; border: 1.5px solid var(--course-rule, #cdb4e6); border-radius: 6px; color: var(--ink, #1b1a1f); transition: background-color 200ms ease, border-color 200ms ease; } .ds-tilt-label { font-family: var(--display, 'Big Shoulders Variable', 'Arial Narrow', sans-serif); text-transform: uppercase; font-weight: 700; font-size: 0.875rem; letter-spacing: 0.08em; color: var(--ink-soft, #57525e); } .ds-tilt-figure { font-family: var(--display, 'Big Shoulders Variable', 'Arial Narrow', sans-serif); text-transform: uppercase; font-weight: 800; font-size: 2.25rem; line-height: 0.9; letter-spacing: 0.01em; font-variant-numeric: tabular-nums lining-nums; } .ds-tilt-note { margin-left: auto; font-family: var(--text, 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif); font-size: 0.9375rem; color: var(--ink-soft, #57525e); } .ds-tilt-out { border-color: var(--course, #7b2cbf); background-color: var(--course-wash, #f2e8fb); background-image: repeating-linear-gradient(-45deg, transparent 0 6px, color-mix(in srgb, var(--course, #7b2cbf) 26%, transparent) 6px 8px); } .ds-tilt-out .ds-tilt-note { color: var(--course-deep, #5c1f92); font-weight: 700; }"
+    },
+    {
+      "name": "Profile Picker",
+      "kind": "input",
+      "refersTo": "profile-row",
+      "description": "A short table of radio rows. The chosen row gets the purple wash and a purple name.",
+      "html": "<fieldset class=\"ds-profiles\"><legend>What are you riding?</legend><label class=\"ds-profile ds-profile-chosen\"><input type=\"radio\" name=\"ds-profile\" checked><span class=\"ds-profile-name\">Wheels</span><span class=\"ds-profile-hint\">Wheelchair, stroller, walker or cart on the sidewalk</span></label><label class=\"ds-profile\"><input type=\"radio\" name=\"ds-profile\"><span class=\"ds-profile-name\">Bike</span><span class=\"ds-profile-hint\">Bike or scooter on a path or bike lane</span></label></fieldset>",
+      "css": ".ds-profiles { min-width: 0; margin: 0; padding: 0; border: 0; accent-color: var(--course, #7b2cbf); } .ds-profiles legend { padding: 0; margin-bottom: 8px; font-family: var(--display, 'Big Shoulders Variable', 'Arial Narrow', sans-serif); text-transform: uppercase; font-weight: 700; font-size: 0.875rem; letter-spacing: 0.08em; color: var(--ink-soft, #57525e); } .ds-profile { display: grid; grid-template-columns: 28px 5.5rem 1fr; align-items: center; column-gap: 10px; min-height: 64px; padding: 8px 12px; border-top: 1.5px solid var(--course-rule, #cdb4e6); background: var(--paper, #fff); color: var(--ink, #1b1a1f); cursor: pointer; transition: background-color 160ms ease; } .ds-profile:last-of-type { border-bottom: 1.5px solid var(--course-rule, #cdb4e6); } .ds-profile:hover, .ds-profile-chosen { background: var(--course-wash, #f2e8fb); } .ds-profile input { width: 22px; height: 22px; margin: 0; } .ds-profile input:focus-visible { outline: 3px solid var(--course, #7b2cbf); outline-offset: 3px; } .ds-profile-name { font-family: var(--display, 'Big Shoulders Variable', 'Arial Narrow', sans-serif); text-transform: uppercase; font-weight: 800; font-size: 1.5rem; letter-spacing: 0.03em; } .ds-profile-chosen .ds-profile-name { color: var(--course, #7b2cbf); } .ds-profile-hint { font-family: var(--text, 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif); font-size: 0.9375rem; color: var(--ink-soft, #57525e); }"
+    },
+    {
+      "name": "Select",
+      "kind": "input",
+      "refersTo": "select",
+      "description": "The desk select, used to mark what a photo really shows.",
+      "html": "<select class=\"ds-select\" aria-label=\"What the photo really shows\"><option>Not marked</option><option>Missing curb ramp</option><option>Steep slope</option></select>",
+      "css": ".ds-select { font-family: var(--text, 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif); font-size: 1rem; color: var(--ink, #1b1a1f); min-height: 40px; width: 100%; max-width: 16rem; padding: 0 0.6em; border: 1.5px solid var(--course-rule, #cdb4e6); border-radius: 6px; background: var(--paper, #fff); } .ds-select:hover { border-color: var(--course, #7b2cbf); } .ds-select:focus-visible { outline: 3px solid var(--course, #7b2cbf); outline-offset: 3px; }"
+    },
+    {
+      "name": "Legend",
+      "kind": "custom",
+      "refersTo": "legend-row",
+      "description": "A ranked symbol table. Each barrier has its own shape as well as its ink.",
+      "html": "<ul class=\"ds-legend\"><li><svg class=\"ds-symbol\" width=\"28\" height=\"28\" viewBox=\"0 0 28 28\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"1.5\" width=\"25\" height=\"25\" rx=\"3\" fill=\"var(--paper, #fff)\"/><rect x=\"4\" y=\"11.5\" width=\"20\" height=\"5\" fill=\"var(--built, #1b1a1f)\"/><rect x=\"1.5\" y=\"1.5\" width=\"25\" height=\"25\" rx=\"3\" fill=\"none\" stroke=\"var(--ink, #1b1a1f)\" stroke-width=\"1.5\"/></svg><span><strong>Missing curb ramp</strong>Built: no way down</span></li><li><svg class=\"ds-symbol\" width=\"28\" height=\"28\" viewBox=\"0 0 28 28\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"1.5\" width=\"25\" height=\"25\" rx=\"3\" fill=\"var(--thicket-2, #a5b36a)\"/><path d=\"M2 17 L10 13 L14 18 L20 9 L26 12\" fill=\"none\" stroke=\"var(--ink, #1b1a1f)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><rect x=\"1.5\" y=\"1.5\" width=\"25\" height=\"25\" rx=\"3\" fill=\"none\" stroke=\"var(--ink, #1b1a1f)\" stroke-width=\"1.5\"/></svg><span><strong>Broken or raised slab</strong>Surface: a lip or a hole</span></li><li><svg class=\"ds-symbol\" width=\"28\" height=\"28\" viewBox=\"0 0 28 28\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"1.5\" width=\"25\" height=\"25\" rx=\"3\" fill=\"var(--contour-wash, #f4e9dc)\"/><path d=\"M4 9 Q14 3 24 9 M4 15 Q14 9 24 15 M4 21 Q14 15 24 21\" fill=\"none\" stroke=\"var(--contour, #8c5a2b)\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"1.5\" y=\"1.5\" width=\"25\" height=\"25\" rx=\"3\" fill=\"none\" stroke=\"var(--contour, #8c5a2b)\" stroke-width=\"1.5\"/></svg><span><strong>Steep slope</strong>Slope</span></li><li><svg class=\"ds-symbol\" width=\"28\" height=\"28\" viewBox=\"0 0 28 28\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"1.5\" width=\"25\" height=\"25\" rx=\"3\" fill=\"var(--paper, #fff)\" stroke=\"var(--ink, #1b1a1f)\" stroke-width=\"1.5\"/></svg><span><strong>Nothing wrong</strong>Passable</span></li></ul>",
+      "css": ".ds-legend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0 28px; font-family: var(--text, 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif); } .ds-legend li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1.5px solid var(--rule, #e4ddd0); } .ds-legend span { display: grid; font-size: 0.9375rem; color: var(--ink-soft, #57525e); } .ds-legend strong { font-size: 1rem; color: var(--ink, #1b1a1f); } .ds-symbol { flex: none; }"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "A small outlined label for a plain status, such as a simulated ride.",
+      "html": "<span class=\"ds-tag\">Simulated</span>",
+      "css": ".ds-tag { display: inline-block; padding: 2px 8px; border: 1.5px solid var(--ink-soft, #57525e); border-radius: 4px; color: var(--ink-soft, #57525e); font-family: var(--display, 'Big Shoulders Variable', 'Arial Narrow', sans-serif); text-transform: uppercase; font-weight: 700; font-size: 0.875rem; letter-spacing: 0.08em; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Passability Map",
+    "overview": "The interface is an orienteering map and its legend. The ground is white map paper. Your ride is a purple course drawn over it, with a numbered circle at each spot the phone felt. Colour is ink with a meaning, the way a map key works. You learn it once and read it everywhere.\n\nIt is light only, by decision. The screen is read outdoors in daylight, at arm's length, on a shaking mount. So figures are tall and condensed, actions are big, and structure is drawn with thin rules, not boxes and shadows.\n\nThere are two tempers. Ride mode is calm: no decorative motion, buildings laid flat, one action at the bottom. The after-ride overview is where the map performs: the course draws itself in, the circles land in order, and the camera flies to the spot you pick. The vision test is a desk screen made of tables in the same inks.",
+    "keyCharacteristics": [
+      "White paper, flat, light only.",
+      "One purple, for the rider's course and for actions.",
+      "Green, brown, black and blue each carry one meaning.",
+      "Every colour meaning also has a shape.",
+      "Tall condensed capitals for names and figures. A high-legibility face for sentences.",
+      "Hairline rules and ranked tables before boxes.",
+      "Motion only where it explains something. None for show in ride mode."
+    ],
+    "rules": [
+      {
+        "name": "The Course Purple Rule",
+        "body": "Purple is the rider's own journey: the route, the numbered circles, the start and finish symbols, primary actions and focus. Purple never appears on the basemap.",
+        "section": "colors"
+      },
+      {
+        "name": "The Felt Ground Rule",
+        "body": "Strong green and strong brown on the map mean what the phone felt: green for the surface, brown for slope. The basemap keeps its own green pale so the two never mix.",
+        "section": "colors"
+      },
+      {
+        "name": "The Out Of Bounds Rule",
+        "body": "The purple hatch means one thing: a sideways tilt over its limit. It is not a general highlight.",
+        "section": "colors"
+      },
+      {
+        "name": "The Shape And Ink Rule",
+        "body": "No meaning rests on colour alone. Each barrier symbol has its own shape. Right is a filled circle with a tick, wrong is an open circle with a cross.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Big Shoulders names and counts. Atkinson explains. Paragraphs are never set in Big Shoulders.",
+        "section": "typography"
+      },
+      {
+        "name": "The Steady Figure Rule",
+        "body": "Numbers that change are tabular and lining, so they do not shift sideways as they tick.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Paper Rule",
+        "body": "A shadow means \"this floats over the map\". Off the map, there are none.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Group with rules and tables first. Use a bordered tile only for a single live state, such as the sideways-tilt reading.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do keep the world light: white paper, dark ink, `color-scheme: light`.",
+      "Do keep purple for the rider's course, primary actions and focus.",
+      "Do paint what the phone felt in green (surface) or brown (slope), under the course.",
+      "Do give every colour meaning a shape as well.",
+      "Do set names and figures in uppercase Big Shoulders at weight 800, and sentences in Atkinson Hyperlegible.",
+      "Do separate things with 1.5px hairlines, and edge a sheet with a 2px purple line.",
+      "Do make main ride actions 64px tall and every other ride control 44px or more.",
+      "Do honour the reduce-motion setting in CSS and in map code.",
+      "Do keep the OpenFreeMap, OpenMapTiles and OpenStreetMap text credit on every map.",
+      "Do record where any new texture or image came from."
+    ],
+    "donts": [
+      "Don't add a dark theme. Light only is a decision.",
+      "Don't put purple on the basemap.",
+      "Don't use strong green or strong brown for basemap land. Those mean readings.",
+      "Don't use brown as a general warning colour. Brown means slope.",
+      "Don't use the purple hatch for anything but out of bounds.",
+      "Don't add decorative motion to ride mode, or raise the buildings there.",
+      "Don't put shadows on paper. Only things floating over the map have one.",
+      "Don't set paragraphs in Big Shoulders.",
+      "Don't show third-party logos or trademarks. The map credit is text."
+    ]
+  }
+}
